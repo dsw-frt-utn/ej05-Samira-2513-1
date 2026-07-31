@@ -8,7 +8,7 @@ public class VehiculoElectrico : Vehiculo
 {
     private double kwhBase;
 
-    public VehiculoElectrico(string patente, string marca, string modelo, int anio, double capacidadCarga, 
+    public VehiculoElectrico(string patente, string marca, string modelo, int anio, double capacidadCarga,
         Sucursal sucursal, double kwhBase) : base(VehiculoTipo.Electrico, patente, marca, modelo, anio, capacidadCarga, sucursal)
     {
         this.kwhBase = kwhBase;
@@ -19,8 +19,14 @@ public class VehiculoElectrico : Vehiculo
         return kwhBase;
     }
 
-    public override double CalcularConsumo(double kilometros)
+    override
+    public double CalcularConsumo(double kilometros)
     {
-        return kilometros * kwhBase;
+        double total = (kilometros / 100) * kwhBase;
+        if (GetCapacidadCarga() > 1200)
+        {
+            total *= 1.15;
+        }
+        return total;
     }
 }
